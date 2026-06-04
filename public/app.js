@@ -225,6 +225,14 @@ function clearPaystackCheckoutDraft() {
   localStorage.removeItem(PAYSTACK_CHECKOUT_DRAFT_KEY);
 }
 
+function hasPaystackCheckoutDraft() {
+  return Boolean(localStorage.getItem(PAYSTACK_CHECKOUT_DRAFT_KEY));
+}
+
+function shouldPreservePaystackCheckoutSelection() {
+  return shouldUsePaystackPageCheckout() && (hasPaystackCheckoutDraft() || isPaystackTestReturn());
+}
+
 function isSiteVisitSelected() {
   return state.projectType === "Site Visit";
 }
@@ -358,7 +366,7 @@ function isDateAllowedForService(dateObj) {
 
 function normalizeBookingSelectionForService() {
   const availableTimes = getAvailableTimes();
-  if (state.bookingTime && !availableTimes.includes(state.bookingTime)) {
+  if (state.bookingTime && !availableTimes.includes(state.bookingTime) && !shouldPreservePaystackCheckoutSelection()) {
     state.bookingTime = "";
   }
 
@@ -373,7 +381,7 @@ function normalizeBookingSelectionForService() {
     return;
   }
 
-  if (state.bookingTime && !isTimeSlotAvailable(state.bookingTime)) {
+  if (state.bookingTime && !isTimeSlotAvailable(state.bookingTime) && !shouldPreservePaystackCheckoutSelection()) {
     state.bookingTime = "";
   }
 }
@@ -910,7 +918,7 @@ async function loadAvailabilityForDate(dateIso) {
   } catch {
     // If availability can't be fetched (e.g. backend offline), keep local-only checks.
   } finally {
-    if (state.bookingTime && unavailableTimesSet.has(state.bookingTime)) {
+    if (state.bookingTime && unavailableTimesSet.has(state.bookingTime) && !shouldPreservePaystackCheckoutSelection()) {
       state.bookingTime = "";
       persistState();
     }
