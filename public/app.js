@@ -132,6 +132,20 @@ function shouldUsePaystackPageCheckout() {
   return url.searchParams.get("paystackPage") === "1" || localStorage.getItem(PAYSTACK_TEST_MODE_KEY) === "true";
 }
 
+function isPaystackTestReturn() {
+  const url = new URL(window.location.href);
+  return url.searchParams.get("paystackReturn") === "1";
+}
+
+function resetPaymentState() {
+  state.paid = false;
+  state.paymentAmount = 0;
+  state.paymentCurrency = "GHS";
+  state.paymentReference = "";
+  state.paymentProvider = "";
+  persistState();
+}
+
 function isSiteVisitSelected() {
   return state.projectType === "Site Visit";
 }
@@ -1611,6 +1625,9 @@ function boot() {
   if (prefillApplied) {
     persistState();
   }
+  if (shouldUsePaystackPageCheckout() && !isPaystackTestReturn()) {
+    resetPaymentState();
+  }
   syncUIFromState();
   clearMessage();
   go(1);
@@ -1625,7 +1642,7 @@ function boot() {
   if (state.bookingDate) {
     loadAvailabilityForDate(state.bookingDate);
   }
-  if (shouldUsePaystackPageCheckout()) {
+  if (shouldUsePaystackPageCheckout() && !isPaystackTestReturn()) {
     showMessage("ok", "Paystack test page mode is active.");
   }
   handlePaymentReturn();
