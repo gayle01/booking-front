@@ -92,10 +92,11 @@ const calendarNext = document.getElementById("calendarNext");
 const COMPANY_EMAIL = "info@myskydevelopers.com";
 const SUBMISSION_EMAIL = "info@myskydevelopers.com";
 const LOCAL_API_BASE = "http://localhost:4001";
+const RENDER_API_BASE = "https://booking-back-yifn.onrender.com";
 const API_BASE =
   window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     ? LOCAL_API_BASE
-    : "";
+    : RENDER_API_BASE;
 const REVIEW_SUBMISSION_ENDPOINT = `${API_BASE}/api/send-review-email`;
 const BOOKING_SUBMISSION_ENDPOINT = `${API_BASE}/api/send-booking-email`;
 const BOOKING_CONFIRM_ENDPOINT = `${API_BASE}/api/bookings/confirm`;
