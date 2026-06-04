@@ -1151,14 +1151,16 @@ async function confirmBookingWithBackend() {
 async function handlePaymentReturn() {
   const url = new URL(window.location.href);
   const reference = url.searchParams.get("reference") || url.searchParams.get("trxref") || "";
-  if (!reference && !shouldUsePaystackPageCheckout()) {
+  const isPaystackTestReturn = url.searchParams.get("paystackReturn") === "1";
+
+  if (!reference && !isPaystackTestReturn) {
     setFinishButtonLoading(false);
     return;
   }
 
   try {
     setFinishButtonLoading(true);
-    if (!shouldUsePaystackPageCheckout()) {
+    if (reference) {
       const expectedPrice = getCheckoutPrice();
       const verifyResponse = await fetch(
         `${PAYMENT_VERIFY_ENDPOINT}/${encodeURIComponent(reference)}?amount=${encodeURIComponent(expectedPrice.amount)}&currency=${encodeURIComponent(expectedPrice.currency)}`,
