@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architect Session Booking</title>
+
+  <link rel="icon" type="image/x-icon" href="./assets/logo.ico" />
+  <link rel="shortcut icon" href="./assets/logo.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <main class="shell">
+    <section class="hero">
+      <div class="brand">
+        <img src="./assets/logo.jpg" alt="Sky Developers logo" class="brand-logo" />
+        <span class="brand-name">Sky Developers</span>
+      </div>
+      <div class="theme-toggle" role="group" aria-label="Theme switcher">
+        <button type="button" class="theme-btn active" id="themeLight" data-theme="light" aria-label="Switch to light theme" title="Light theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"></path>
+          </svg>
+        </button>
+        <button type="button" class="theme-btn" id="themeDark" data-theme="dark" aria-label="Switch to dark theme" title="Dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="eyebrow">Sky Developers Booking</p>
+      <h1 class="hero-title">Book a Consultant</h1> 
+      <p class="hero-sub">Reservation under 2 minutes with streamlined client booking experience.</p>
+      <div class="progress-shell" aria-live="polite">
+        <div class="progress-meta">
+          <span id="progressLabel">Step 1 of 5</span>
+          <span id="progressPercent">20%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <aside class="steps">
+        <div class="step active" data-step="1"><span class="dot">1</span>Client Details</div>
+        <div class="step" data-step="2"><span class="dot">2</span>Date and Time</div>
+        <div class="step" data-step="3"><span class="dot">3</span>Meeting Type</div>
+        <div class="step" data-step="4"><span class="dot">4</span>Notes</div>
+        <div class="step" data-step="5"><span class="dot">5</span>Confirmation</div>
+      </aside>
+
+      <section class="panel">
+        <div class="landing-link">
+          <a class="ghost-link" href="./landing.html">Back to Start</a>
+        </div>
+        <div class="page active" data-page="1">
+          <div class="grid">
+            <div>
+              <label for="firstName">First Name</label>
+              <input id="firstName" placeholder="" />
+            </div>
+            <div>
+              <label for="lastName">Last Name</label>
+              <input id="lastName" placeholder="" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="" />
+            </div>
+            <div>
+              <label for="phone">Phone Number</label>
+              <input id="phone" type="tel" placeholder="" required />
+            </div>
+            <div class="full">
+              <label for="projectType">Service Type</label>
+              <select id="projectType">
+                <option value="">Select service type</option>
+                <option>Constultancy</option>
+                <option>Pre-Engagement Consultancy</option>
+                <option>Site Visit</option>
+                <option>Corporate Project Packaging</option>
+                <option>Express Services</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="ghost" disabled>Back</button>
+            <button class="primary" id="toStep2">Continue</button>
+          </div>
+        </div>
+
+        <div class="page" data-page="2">
+          <div class="grid">
+            <div>
+              <label>Select Date</label>
+              <div class="calendar" id="bookingCalendar">
+                <div class="calendar-header">
+                  <button type="button" class="calendar-nav" id="calendarPrev" aria-label="Previous month">Prev</button>
+                  <p class="calendar-title" id="calendarTitle">Month YYYY</p>
+                  <button type="button" class="calendar-nav" id="calendarNext" aria-label="Next month">Next</button>
+                </div>
+                <div class="calendar-weekdays">
+                  <span>Sun</span>
+                  <span>Mon</span>
+                  <span>Tue</span>
+                  <span>Wed</span>
+                  <span>Thu</span>
+                  <span>Fri</span>
+                  <span>Sat</span>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+                <p class="calendar-picked" id="calendarPicked">No date selected</p>
+                <p class="calendar-rule" id="calendarRuleNotice">Notice: Select a service type to view booking lead time rules.</p>
+              </div>
+            </div>
+            <div>
+              <label>Available Time</label>
+              <div class="time-wrap" id="timeWrap"></div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="ghost" id="backTo1">Back</button>
+            <button class="primary" id="toStep3">Continue</button>
+          </div>
+        </div>
+
+        <div class="page" data-page="3">
+          <p class="muted-text no-top-margin">Choose your preferred meeting type before payment confirmation.</p>
+          <div class="meeting-choice">
+            <article class="card" data-meeting="virtual">
+              <h3 class="card-title">Virtual Meeting</h3>
+              <p class="card-text">Link is sent to the client's email.</p>
+            </article>
+            <article class="card" data-meeting="in_person">
+              <h3 class="card-title">In-person</h3>
+              <p class="card-text">Office location and arrival details are shared after booking.</p>
+            </article>
+          </div>
+          <div class="actions">
+            <button class="ghost" id="backTo2">Back</button>
+            <button class="primary" id="toStep4">Continue</button>
+          </div>
+        </div>
+
+        <div class="page" data-page="4">
+          <div class="notes-layout">
+            <div>
+              <label for="meetingNotes">Notes for the Consultancy Team</label>
+              <textarea id="meetingNotes" rows="5" placeholder="Share project context, expectations, constraints, or any details before the meeting."></textarea>
+            </div>
+            <div class="query-box">
+              <p class="query-title">My Notes Capture the Following</p>
+              <p class="query-note" id="checklistRequirementNotice"></p>
+              <label class="query-item">
+                <input type="checkbox" name="clientQuery" value="meeting_objective" />
+                Objective of the Meeting - What outcomes are you hoping to achieve?
+              </label>
+              <label class="query-item">
+                <input type="checkbox" name="clientQuery" value="project_type" />
+                Project Type (e.g., residential, mixed-use, commercial, staff housing, prototype development, etc.)
+              </label>
+              <label class="query-item">
+                <input type="checkbox" name="clientQuery" value="project_location" />
+                Project Location - City, region, and site-specific details if available.
+              </label>
+              <label class="query-item">
+                <input type="checkbox" name="clientQuery" value="role_ownership_status" />
+                Your Role / Ownership Status - Owner, investor, developer, representative, partner, etc.
+              </label>
+              <label class="query-item">
+                <input type="checkbox" name="clientQuery" value="requests_constraints" />
+                Special Requests, Constraints, or Challenges - Budget limits, regulatory issues, site constraints, financing, timelines, etc.
+              </label>
+              <label class="query-item">
+                <input type="checkbox" name="clientQuery" value="project_stage" />
+                Current Project Stage - Concept / Feasibility / Land acquisition / Design / Approvals / Construction / Completed
+              </label>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="ghost" id="backTo3">Back</button>
+            <button class="primary" id="toStep5">Continue</button>
+          </div>
+        </div>
+
+        <div class="page" data-page="5">
+          <div class="payment-box">
+            <p class="muted-text no-margin">Consultation Fee</p>
+            <div class="currency-toggle" id="currencyToggle" role="group" aria-label="Choose currency">
+              <button type="button" class="currency-btn active" data-currency="GHS">Cedis (GHS)</button>
+              <button type="button" class="currency-btn" data-currency="USD">Dollars (USD)</button>
+            </div>
+            <div class="amount" id="feeAmount">
+              <span class="amount-original">GHS 5,000.00</span>
+              <span class="amount-discounted">GHS 2,000.00</span>
+            </div>
+            <p class="muted-text no-margin" id="feeHint">Promo runs till March 1, 2026.</p>
+          </div>
+          <div class="actions">
+            <button class="ghost" id="backTo4">Back</button>
+          </div>
+          <div id="message" class="msg"></div>
+          <div class="summary" id="summary"></div>
+          <div class="actions finish-row">
+            <button class="primary" id="finishBtn">Finish Booking</button>
+          </div>
+          <div id="contact-modal" class="modal-overlay hidden" aria-live="polite">
+            <div class="modal">
+              <button id="close-modal" class="close-btn" aria-label="Close Modal">&times;</button>
+              <h2>Review and Rating</h2>
+              <p id="modal-desc" class="modal-desc">Help us improve.</p>
+              <p class="security-note">Your feedback is anonymous and plays an important role in how we enhance our services and deliver better results.</p>
+
+              <form id="contact-form">
+                <div class="form-group">
+                  <label>Website Experience</label>
+                  <div class="star-rating" role="radiogroup" aria-label="Website experience rating">
+                    <input type="radio" id="review-rating-5" name="review-rating" value="5" />
+                    <label for="review-rating-5" aria-label="5 stars">&#9733;</label>
+                    <input type="radio" id="review-rating-4" name="review-rating" value="4" />
+                    <label for="review-rating-4" aria-label="4 stars">&#9733;</label>
+                    <input type="radio" id="review-rating-3" name="review-rating" value="3" />
+                    <label for="review-rating-3" aria-label="3 stars">&#9733;</label>
+                    <input type="radio" id="review-rating-2" name="review-rating" value="2" />
+                    <label for="review-rating-2" aria-label="2 stars">&#9733;</label>
+                    <input type="radio" id="review-rating-1" name="review-rating" value="1" />
+                    <label for="review-rating-1" aria-label="1 star">&#9733;</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>How likely are you to recommend us to others?</label>
+                  <div class="star-rating" role="radiogroup" aria-label="Recommendation rating">
+                    <input type="radio" id="review-recommend-5" name="review-recommend" value="5" />
+                    <label for="review-recommend-5" aria-label="5 stars">&#9733;</label>
+                    <input type="radio" id="review-recommend-4" name="review-recommend" value="4" />
+                    <label for="review-recommend-4" aria-label="4 stars">&#9733;</label>
+                    <input type="radio" id="review-recommend-3" name="review-recommend" value="3" />
+                    <label for="review-recommend-3" aria-label="3 stars">&#9733;</label>
+                    <input type="radio" id="review-recommend-2" name="review-recommend" value="2" />
+                    <label for="review-recommend-2" aria-label="2 stars">&#9733;</label>
+                    <input type="radio" id="review-recommend-1" name="review-recommend" value="1" />
+                    <label for="review-recommend-1" aria-label="1 star">&#9733;</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="review-comment">Additional Comment (Optional)</label>
+                  <input type="text" id="review-comment" placeholder="Share your feedback" />
+                </div>
+                <button type="submit" class="btn-primary" id="submitReviewBtn">Submit</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-line">Address: 11 Kwabena Duffour Road, Accra, Ghana</p>
+    <p class="footer-line">Email: info@myskydevelopers.com</p>
+    <p class="footer-copy">&copy; 2026 Sky Developers. All rights reserved.</p>
+  </footer>
+
+  <script src="./app.js?v=20260522"></script>
+</body>
+</html>
+
+

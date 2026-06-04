@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Your Booking</title>
+
+  <link rel="icon" type="image/x-icon" href="./assets/logo.ico" />
+  <link rel="shortcut icon" href="./assets/logo.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <main class="entry-shell">
+    <div class="theme-toggle" role="group" aria-label="Theme switcher">
+      <button type="button" class="theme-btn" id="themeLight" data-theme="light" aria-label="Switch to light theme" title="Light theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"></path>
+        </svg>
+      </button>
+      <button type="button" class="theme-btn" id="themeDark" data-theme="dark" aria-label="Switch to dark theme" title="Dark theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+      </button>
+    </div>
+    <header class="entry-header">
+      <div class="brand">
+        <img src="./assets/logo.jpg" alt="Sky Developers logo" class="brand-logo" />
+        <span class="brand-name">Sky Developers</span>
+      </div>
+      <p class="entry-kicker">Consultation Intake</p>
+      <h1 class="entry-title">Let's Get Your Session Started</h1>
+      <p class="entry-sub">Select your path below. Returning clients can use a code to prefill their details.</p>
+    </header>
+
+    <section class="entry-grid">
+      <article class="entry-card">
+        <div class="entry-badge">Returning Client</div>
+        <h2>Use Access Code</h2>
+        <p>Enter the code provided by our team to auto-fill your details.</p>
+        <label class="entry-label" for="accessCode">Access Code</label>
+        <div class="entry-input-row">
+          <input id="accessCode" type="text" placeholder="Example: SKY-2026-ALPHA" autocomplete="one-time-code" />
+          <button class="primary entry-btn" id="existingStart">Continue</button>
+        </div>
+        <p class="entry-help" id="accessHelp">Need a code? Contact our team for access.</p>
+      </article>
+
+      <article class="entry-card alt">
+        <div class="entry-badge soft">New Client</div>
+        <h2>Start Fresh</h2>
+        <p>No access code needed. Enter your details and choose a time that works.</p>
+        <button class="primary entry-btn" id="newStart">Start Booking</button>
+        <p class="entry-help">You can always update details later.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="./js/landing.js"></script>
+</body>
+</html>
+
