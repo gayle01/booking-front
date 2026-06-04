@@ -116,6 +116,7 @@ const THEME_STORAGE_KEY = "architect_booking_theme_v1";
 const STORAGE_CLEAR_ONCE_KEY = "architect_booking_cleared_once_v2";
 const PREFILL_STORAGE_KEY = "architect_booking_prefill_v1";
 const PAYSTACK_TEST_MODE_KEY = "architect_booking_paystack_test_mode_v1";
+const PAYSTACK_CHECKOUT_DRAFT_KEY = "architect_booking_paystack_checkout_draft_v1";
 const PRICING = {
   GHS: { discountedAmount: 2000, originalAmount: 5000, locale: "en-GH", currency: "GHS" },
   USD: { discountedAmount: 200, originalAmount: 500, locale: "en-US", currency: "USD" }
@@ -144,6 +145,84 @@ function resetPaymentState() {
   state.paymentReference = "";
   state.paymentProvider = "";
   persistState();
+}
+
+function savePaystackCheckoutDraft() {
+  const draft = {
+    firstName: state.firstName || "",
+    lastName: state.lastName || "",
+    email: state.email || "",
+    phone: state.phone || "",
+    projectType: state.projectType || "",
+    bookingDate: state.bookingDate || "",
+    bookingTime: state.bookingTime || "",
+    meetingType: state.meetingType || "",
+    currency: state.currency || "GHS"
+  };
+  localStorage.setItem(PAYSTACK_CHECKOUT_DRAFT_KEY, JSON.stringify(draft));
+}
+
+function restorePaystackCheckoutDraft() {
+  const raw = localStorage.getItem(PAYSTACK_CHECKOUT_DRAFT_KEY);
+  if (!raw) {
+    return false;
+  }
+
+  try {
+    const draft = JSON.parse(raw);
+    let applied = false;
+
+    if (draft && typeof draft === "object") {
+      if (!state.firstName && draft.firstName) {
+        state.firstName = draft.firstName;
+        applied = true;
+      }
+      if (!state.lastName && draft.lastName) {
+        state.lastName = draft.lastName;
+        applied = true;
+      }
+      if (!state.email && draft.email) {
+        state.email = draft.email;
+        applied = true;
+      }
+      if (!state.phone && draft.phone) {
+        state.phone = draft.phone;
+        applied = true;
+      }
+      if (!state.projectType && draft.projectType) {
+        state.projectType = draft.projectType;
+        applied = true;
+      }
+      if (!state.bookingDate && draft.bookingDate) {
+        state.bookingDate = draft.bookingDate;
+        applied = true;
+      }
+      if (!state.bookingTime && draft.bookingTime) {
+        state.bookingTime = draft.bookingTime;
+        applied = true;
+      }
+      if (!state.meetingType && draft.meetingType) {
+        state.meetingType = draft.meetingType;
+        applied = true;
+      }
+      if (!state.currency && draft.currency) {
+        state.currency = draft.currency;
+        applied = true;
+      }
+    }
+
+    if (applied) {
+      persistState();
+    }
+
+    return applied;
+  } catch {
+    return false;
+  }
+}
+
+function clearPaystackCheckoutDraft() {
+  localStorage.removeItem(PAYSTACK_CHECKOUT_DRAFT_KEY);
 }
 
 function isSiteVisitSelected() {
@@ -1055,6 +1134,7 @@ async function startPaymentFlow() {
   const selected = getSelectedPrice();
   state.paymentAmount = selected.amount;
   state.paymentCurrency = selected.currency;
+  savePaystackCheckoutDraft();
   const callbackUrl = window.location.href.split("#")[0].split("?")[0];
 
   const reserveResponse = await fetch(SLOT_RESERVE_ENDPOINT, {
@@ -1146,6 +1226,7 @@ async function confirmBookingWithBackend() {
   }
 
   localStorage.removeItem(PENDING_RESERVATION_KEY);
+  clearPaystackCheckoutDraft();
 
   state.reviewRating = 0;
   state.reviewRecommendRating = 0;
@@ -1624,6 +1705,9 @@ function boot() {
   const prefillApplied = applyPrefillFromStorage();
   if (prefillApplied) {
     persistState();
+  }
+  if (shouldUsePaystackPageCheckout()) {
+    restorePaystackCheckoutDraft();
   }
   if (shouldUsePaystackPageCheckout() && !isPaystackTestReturn()) {
     resetPaymentState();
