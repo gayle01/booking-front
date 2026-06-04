@@ -1151,28 +1151,32 @@ async function confirmBookingWithBackend() {
 async function handlePaymentReturn() {
   const url = new URL(window.location.href);
   const reference = url.searchParams.get("reference") || url.searchParams.get("trxref") || "";
-  if (!reference) {
+  if (!reference && !shouldUsePaystackPageCheckout()) {
     setFinishButtonLoading(false);
     return;
   }
 
   try {
     setFinishButtonLoading(true);
-    const expectedPrice = getCheckoutPrice();
-    const verifyResponse = await fetch(
-      `${PAYMENT_VERIFY_ENDPOINT}/${encodeURIComponent(reference)}?amount=${encodeURIComponent(expectedPrice.amount)}&currency=${encodeURIComponent(expectedPrice.currency)}`,
-      {
-        headers: { Accept: "application/json" }
+    if (!shouldUsePaystackPageCheckout()) {
+      const expectedPrice = getCheckoutPrice();
+      const verifyResponse = await fetch(
+        `${PAYMENT_VERIFY_ENDPOINT}/${encodeURIComponent(reference)}?amount=${encodeURIComponent(expectedPrice.amount)}&currency=${encodeURIComponent(expectedPrice.currency)}`,
+        {
+          headers: { Accept: "application/json" }
+        }
+      );
+      const verifyData = await verifyResponse.json().catch(() => ({}));
+      if (!verifyResponse.ok) {
+        throw new Error(verifyData?.message || "Payment could not be verified.");
       }
-    );
-    const verifyData = await verifyResponse.json().catch(() => ({}));
-    if (!verifyResponse.ok) {
-      throw new Error(verifyData?.message || "Payment could not be verified.");
+      state.paymentProvider = verifyData.provider || state.paymentProvider || "";
+    } else {
+      state.paymentProvider = "paystack_page";
     }
 
     state.paid = true;
-    state.paymentReference = reference;
-    state.paymentProvider = verifyData.provider || state.paymentProvider || "";
+    state.paymentReference = reference || state.paymentReference || "paystack_page_test";
     state.reservationId = state.reservationId || localStorage.getItem(PENDING_RESERVATION_KEY) || "";
     persistState();
     refreshSummary();
